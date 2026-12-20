@@ -259,7 +259,7 @@ def book_page():
     body = f'''<div class="wrap"><section class="hero" style="min-height:auto;padding:60px 0 20px"><div>
 <p class="eyebrow"><b>ॐ</b> &nbsp;The book · now on Amazon</p><h1 class="hero-t">Sacred Aarti<br><span class="it">Sangrah.</span></h1>
 <p class="hero-hi">पवित्र आरती संग्रह</p><p class="lede">The complete collection in one book for the puja shelf, made for families who sing in Hindi but read most comfortably in English.</p>
-<div class="ctas">{buy}</div>
+<div class="ctas" style="display:flex">{buy}</div>
 <div class="formats"><div><b>Paperback</b>131 pages, 6 × 9 in, large clear type for reading while holding the thali. Printed by Amazon in the US, UK, Europe, Canada, Australia and Japan.</div>
 <div><b>Kindle</b>The same book on any phone, tablet or Kindle, with the Devanagari font built in. In India it is on <a href="{BOOK_KINDLE_IN}" rel="noopener" target="_blank">Amazon.in</a>.</div></div>
 <p class="small"><a href="/#collection">Or read every aarti free online →</a></p></div>
