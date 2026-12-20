@@ -15,6 +15,8 @@ VER = datetime.datetime.now().strftime('%Y%m%d%H%M')
 E = html.escape
 ALL = content.build(more=True)
 import content_more
+import seo_extra
+IN_BOOK = {a['slug'] for a in ALL} - {m['slug'] for m in content_more.MORE}
 for _d, _w, _sl in guide.WEEKDAYS: _sl.extend(x for x in content_more.EXTRA_WEEKDAYS.get(_d, []) if x not in _sl)
 for _f, _n, _sl in guide.FESTIVALS: _sl.extend(x for x in content_more.EXTRA_FESTIVALS.get(_f, []) if x not in _sl)
 guide.FESTIVALS.extend(content_more.NEW_FESTIVALS)
@@ -170,6 +172,18 @@ def related(a):
     items = ''.join(f'<li><a href="/aarti/{x["slug"]}">' + (f'<img src="{thumb_url(x["img"])}" alt="" width="28" height="28" loading="lazy">' if img_url(x) else '') + f'{E(x["title"])}</a></li>' for x in pool[:6])
     return f'<section class="related"><h2>Also sung with this</h2><ul>{items}</ul></section>'
 
+def book_card(a):
+    k = {'shloka':'prayer','katha':'vrat katha'}.get(a['kind'], KIND_LABEL[a['kind']].lower())
+    if a['slug'] in IN_BOOK:
+        head, txt = f'This {k} is in the book', 'Sacred Aarti Sangrah has the full Hindi text, easy Roman transliteration and the English meaning, in large type made for the puja shelf.'
+    else:
+        head, txt = 'Keep the aartis on your puja shelf', 'Sacred Aarti Sangrah collects the core aartis, chalisas and daily prayers with the Hindi text, easy Roman transliteration and the English meaning, in large type made for the puja shelf.'
+    return ('<aside class="bookcard" style="margin:34px 0 8px;padding:20px 22px;border:1px solid var(--rule);background:var(--card);border-radius:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">'
+            '<a href="/book" style="flex:0 0 auto"><img src="/img/book-cover.jpg" alt="Sacred Aarti Sangrah book cover" width="72" height="108" loading="lazy" style="width:72px;height:auto;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.18)"></a>'
+            f'<div style="flex:1 1 260px"><p style="font-family:var(--serif);font-size:20px;color:var(--ink);margin:0 0 4px">{head}</p><p style="color:var(--ink2);font-size:15px;margin:0 0 4px">{txt}</p>'
+            f'<a class="pill dark" style="margin:10px 8px 0 0" href="{BOOK_PB}" data-in="{BOOK_KINDLE_IN}" data-in-label="Kindle on Amazon.in →" rel="noopener" target="_blank">Buy the paperback on Amazon →</a>'
+            f'<a class="pill line" style="margin:10px 0 0" href="{BOOK_KINDLE}" data-in-hide rel="noopener" target="_blank">Kindle edition →</a></div></aside>')
+
 def detail(a, i, prev, nxt):
     im = img_url(a)
     cls = 'dimg' if has_colour(a.get('img')) else 'dimg line'
@@ -179,15 +193,16 @@ def detail(a, i, prev, nxt):
     if a['fest']: facts += f'<div><b>{E(", ".join(a["fest"][:2]))}</b>Occasion</div>'
     layers = '' if a['kind']=='katha' else '<button class="chip on" data-act="layer" data-l="h">हिंदी</button><button class="chip on" data-act="layer" data-l="t">Roman</button><button class="chip on" data-act="layer" data-l="m">Meaning</button>'
     stz = '\n'.join(stanza_html(a,s) for s in a['stanzas'])
+    short = f'<p class="about" style="padding-top:0">{E(seo_extra.SHORT[a["slug"]])}</p>' if a['slug'] in seo_extra.SHORT else ''
     note = f'<p class="note">The refrain <span class="deva">॥ {E(a["refrain"])} ॥</span> is sung after every stanza, as marked.</p>' if a.get('refrain') else ''
     pn = f'<nav class="pn"><a href="/aarti/{prev["slug"]}">← Previous<b>{E(prev["title"])}</b></a><a href="/aarti/{nxt["slug"]}">Next →<b>{E(nxt["title"])}</b></a></nav>'
     body = f'''<div class="wrap {'katha' if a['kind']=='katha' else ''}">
 <p class="crumbs"><a href="/">Sacred Aarti</a> / <a href="/#collection">{dl(a['deity'])}</a> / {KIND_LABEL[a['kind']]}</p>
-<header class="dhead"><div><p class="no">{i:02d} · {KIND_LABEL[a['kind']].upper()}</p><h1>{E(a['title'])}</h1><p class="hi">{a['hi']}</p>
+<header class="dhead"><div><p class="no">{i:02d} · {KIND_LABEL[a['kind']].upper()}</p><h1>{E(seo_extra.H1.get(a['slug'], a['title']))}</h1><p class="hi">{a['hi']}</p>
 <div class="facts">{facts}</div></div>{pic}</header>
-<p class="about">{E(respect(a['about']))}</p>
+<p class="about">{E(respect(a['about']))}</p>{short}
 <div class="ctrl">{layers}<span class="sp"></span><button class="chip" data-act="smaller" aria-label="Smaller text">A−</button><button class="chip" data-act="bigger" aria-label="Larger text">A+</button><button class="chip" data-act="theme" data-lbl="cap">Day mode</button></div>
-<article class="verses">{stz}</article>{note}{related(a)}{pn}</div>'''
+<article class="verses">{stz}</article>{note}{seo_extra.MORE.get(a['slug'], '')}{book_card(a)}{related(a)}{pn}</div>'''
     name = seo_name(a)
     desc = f"{name} lyrics ({a['hi']}) in Hindi with English transliteration and meaning of every stanza. {respect(a['about'])}"
     lyr = '\n\n'.join(s['hi'] for s in a['stanzas'])
@@ -200,8 +215,9 @@ def detail(a, i, prev, nxt):
             {"@type":"ListItem","position":1,"name":"Sacred Aarti","item":DOMAIN+"/"},
             {"@type":"ListItem","position":2,"name":name,"item":f"{DOMAIN}/aarti/{a['slug']}"}]}]
     if not im: ld[0].pop('image')
-    title = f"{name} Lyrics in Hindi & English with Meaning | {a['hi']}"
+    title = seo_extra.TITLES.get(a['slug']) or f"{name} Lyrics in Hindi & English with Meaning | {a['hi']}"
     act = 'chalisa' if a['kind']=='chalisa' else ('prayers' if KIND_GROUP[a['kind']]=='mantra' else 'aartis')
+    desc = seo_extra.DESCS.get(a['slug'], desc)
     return page(title, desc[:290], body, f"/aarti/{a['slug']}", act, ld, im)
 
 def link(slug): a=BY[slug]; return f'<a href="/aarti/{slug}">{E(a["title"])}</a>'

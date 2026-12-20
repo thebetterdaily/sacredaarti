@@ -26,8 +26,8 @@ PROSE = {
     'Krishna': 'Shri Krishna', 'Rama': 'Shri Ram', 'Ram': 'Shri Ram', 'Vishnu': 'Bhagwan Vishnu',
     'Shani': 'Shani Dev', 'Surya': 'Surya Dev', 'Radha': 'Radha Rani', 'Ganga': 'Ganga Maiya',
 }
-_RX = re.compile(r"(?P<pre>\b[A-Za-z]+\s)?\b(?P<n>" + '|'.join(sorted(PROSE, key=len, reverse=True)) + r")\b(?P<post>'s|\s+\S+)?")
-_SKIP_AFTER = re.compile(r"\s+(aarti|aartis|puja|bhajan|bhajans|temple|temples|mantra|ji|jī)\b", re.I)
+_RX = re.compile(r"(?P<pre>\b[A-Za-z]+\s)?\b(?P<n>" + '|'.join(sorted(PROSE, key=len, reverse=True)) + r")\b(?!-)(?P<post>'s|\s+\S+)?")
+_SKIP_AFTER = re.compile(r"\s+(aarti|aartis|puja|bhajan|bhajans|temple|temples|mantra|ji|jī|age|yuga)\b", re.I)
 
 _TITLED = re.compile(r"\b(?:Lord|Goddess|Mother|Mata)\s+(Ganesha|Ganesh|Shiva|Hanuman|Vishnu|Krishna|Rama|Ram|Durga|Lakshmi|Parvati|Saraswati|Kali|Sita)\b(?!\s+[A-Z])")
 
