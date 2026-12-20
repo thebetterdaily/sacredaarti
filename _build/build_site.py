@@ -118,7 +118,7 @@ def home():
 <p class="hero-hi">सम्पूर्ण आरती, चालीसा एवं मन्त्र</p>
 <p class="lede">{n_aarti} complete aartis, {len([a for a in ALL if a['kind']=='chalisa'])} chalisas and daily prayers in Devanagari, easy transliteration and English meaning, so every generation can sing along.</p>
 <form class="hsearch" action="/" role="search" onsubmit="return false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input id="hq" type="search" placeholder="Find an aarti: Hanumanji, Lakshmi Mata, जय…" aria-label="Find an aarti" autocomplete="off"></form>
-<div class="ctas"><a class="pill dark" href="#collection">Browse all {len(ALL)} →</a><a class="pill line" href="/guide">How to do aarti at home</a></div>
+<div class="ctas"><a class="pill dark" href="#collection">Browse all {len(ALL)} →</a><a class="pill line" href="/guide">How to do aarti at home</a><a class="pill line" href="/festivals">Festival guides</a></div>
 <p class="today" id="today" data-map='{E(json.dumps(wmap))}'></p>
 </div><div class="stage"><canvas id="diya" aria-hidden="true"></canvas><p class="cap">Move your cursor or finger through the diya</p>{badge}</div></section>
 
@@ -172,12 +172,15 @@ def related(a):
     items = ''.join(f'<li><a href="/aarti/{x["slug"]}">' + (f'<img src="{thumb_url(x["img"])}" alt="" width="28" height="28" loading="lazy">' if img_url(x) else '') + f'{E(x["title"])}</a></li>' for x in pool[:6])
     return f'<section class="related"><h2>Also sung with this</h2><ul>{items}</ul></section>'
 
+PRINT_STYLE = '<style>.printfoot{display:none}@media print{header.top,header.mbar,nav.dock,footer.foot,.ctrl,.lyrnote,.related,.pn,.bookcard,.seo-more,.crumbs,.dimg,.facts,.modal,.no{display:none!important}html,body{background:#fff!important}*{color:#000!important;background:transparent!important;box-shadow:none!important;text-shadow:none!important}.wrap{max-width:none!important;padding:0!important}.st{break-inside:avoid;page-break-inside:avoid;padding:5px 0!important;margin:0!important;border:0!important}.st p{margin:1px 0!important;line-height:1.35!important}.st .h{font-size:14pt!important}.st .t,.st .m,.st .r{font-size:9.5pt!important}.st .m{padding:2px 0 0 8px!important}.about{font-size:10pt!important;padding:4px 0!important}h1{font-size:22pt!important;margin:0!important}.dhead{padding:0!important;min-height:0!important;display:block!important}.hi{margin:2px 0 6px!important}@page{margin:14mm}.printfoot{display:block!important;margin-top:18px;font-size:11px}}</style>'
+LYRNOTE = '<p class="lyrnote" style="color:var(--muted);font-size:14px;margin:12px 0 0"><b>English lyrics</b> show the same words in English letters, so you can sing along. <b>Meaning</b> gives the translation. <b>Print</b> gives a clean copy for the puja shelf, or save it as a PDF.</p>'
+
 def book_card(a):
     k = {'shloka':'prayer','katha':'vrat katha'}.get(a['kind'], KIND_LABEL[a['kind']].lower())
     if a['slug'] in IN_BOOK:
-        head, txt = f'This {k} is in the book', 'Sacred Aarti Sangrah has the full Hindi text, easy Roman transliteration and the English meaning, in large type made for the puja shelf.'
+        head, txt = f'This {k} is in the book', 'Sacred Aarti Sangrah has the full Hindi text, the words in English letters to sing along, and the English meaning, in large type made for the puja shelf.'
     else:
-        head, txt = 'Keep the aartis on your puja shelf', 'Sacred Aarti Sangrah collects the core aartis, chalisas and daily prayers with the Hindi text, easy Roman transliteration and the English meaning, in large type made for the puja shelf.'
+        head, txt = 'Keep the aartis on your puja shelf', 'Sacred Aarti Sangrah collects the core aartis, chalisas and daily prayers with the Hindi text, the words in English letters to sing along, and the English meaning, in large type made for the puja shelf.'
     return ('<aside class="bookcard" style="margin:34px 0 8px;padding:20px 22px;border:1px solid var(--rule);background:var(--card);border-radius:16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">'
             '<a href="/book" style="flex:0 0 auto"><img src="/img/book-cover.jpg" alt="Sacred Aarti Sangrah book cover" width="72" height="108" loading="lazy" style="width:72px;height:auto;border-radius:6px;box-shadow:0 6px 16px rgba(0,0,0,.18)"></a>'
             f'<div style="flex:1 1 260px"><p style="font-family:var(--serif);font-size:20px;color:var(--ink);margin:0 0 4px">{head}</p><p style="color:var(--ink2);font-size:15px;margin:0 0 4px">{txt}</p>'
@@ -191,18 +194,19 @@ def detail(a, i, prev, nxt):
     facts = f'<div><b>{dl(a["deity"])}</b>Deity</div><div><b>{KIND_LABEL[a["kind"]]}</b>Form</div>'
     if a['days']: facts += f'<div><b>{", ".join(a["days"][:2])}</b>Day</div>'
     if a['fest']: facts += f'<div><b>{E(", ".join(a["fest"][:2]))}</b>Occasion</div>'
-    layers = '' if a['kind']=='katha' else '<button class="chip on" data-act="layer" data-l="h">हिंदी</button><button class="chip on" data-act="layer" data-l="t">Roman</button><button class="chip on" data-act="layer" data-l="m">Meaning</button>'
+    layers = '' if a['kind']=='katha' else '<button class="chip on" data-act="layer" data-l="h">हिंदी</button><button class="chip on" data-act="layer" data-l="t">English lyrics</button><button class="chip on" data-act="layer" data-l="m">Meaning</button>'
     stz = '\n'.join(stanza_html(a,s) for s in a['stanzas'])
     short = f'<p class="about" style="padding-top:0">{E(seo_extra.SHORT[a["slug"]])}</p>' if a['slug'] in seo_extra.SHORT else ''
     note = f'<p class="note">The refrain <span class="deva">॥ {E(a["refrain"])} ॥</span> is sung after every stanza, as marked.</p>' if a.get('refrain') else ''
     pn = f'<nav class="pn"><a href="/aarti/{prev["slug"]}">← Previous<b>{E(prev["title"])}</b></a><a href="/aarti/{nxt["slug"]}">Next →<b>{E(nxt["title"])}</b></a></nav>'
     body = f'''<div class="wrap {'katha' if a['kind']=='katha' else ''}">
-<p class="crumbs"><a href="/">Sacred Aarti</a> / <a href="/#collection">{dl(a['deity'])}</a> / {KIND_LABEL[a['kind']]}</p>
+{PRINT_STYLE}<p class="crumbs"><a href="/">Sacred Aarti</a> / <a href="/#collection">{dl(a['deity'])}</a> / {KIND_LABEL[a['kind']]}</p>
 <header class="dhead"><div><p class="no">{i:02d} · {KIND_LABEL[a['kind']].upper()}</p><h1>{E(seo_extra.H1.get(a['slug'], a['title']))}</h1><p class="hi">{a['hi']}</p>
 <div class="facts">{facts}</div></div>{pic}</header>
 <p class="about">{E(respect(a['about']))}</p>{short}
-<div class="ctrl">{layers}<span class="sp"></span><button class="chip" data-act="smaller" aria-label="Smaller text">A−</button><button class="chip" data-act="bigger" aria-label="Larger text">A+</button><button class="chip" data-act="theme" data-lbl="cap">Day mode</button></div>
-<article class="verses">{stz}</article>{note}{seo_extra.MORE.get(a['slug'], '')}{book_card(a)}{related(a)}{pn}</div>'''
+<div class="ctrl">{layers}<span class="sp"></span><button class="chip" onclick="window.print()" aria-label="Print or save as PDF">Print</button><button class="chip" data-act="smaller" aria-label="Smaller text">A−</button><button class="chip" data-act="bigger" aria-label="Larger text">A+</button><button class="chip" data-act="theme" data-lbl="cap">Day mode</button></div>
+{'' if a['kind']=='katha' else LYRNOTE}
+<article class="verses">{stz}</article><p class="printfoot">Printed from sacredaarti.com</p>{note}{seo_extra.MORE.get(a['slug'], '')}{book_card(a)}{related(a)}{pn}</div>'''
     name = seo_name(a)
     desc = f"{name} lyrics ({a['hi']}) in Hindi with English transliteration and meaning of every stanza. {respect(a['about'])}"
     lyr = '\n\n'.join(s['hi'] for s in a['stanzas'])
@@ -222,6 +226,11 @@ def detail(a, i, prev, nxt):
 
 def link(slug): a=BY[slug]; return f'<a href="/aarti/{slug}">{E(a["title"])}</a>'
 
+FEST_LINK = {'Diwali': 'diwali', 'Navratri and Durga Puja': 'navratri', 'Mahashivratri and Shravan': 'maha-shivratri', 'Ganesh Chaturthi': 'ganesh-chaturthi', 'Janmashtami': 'janmashtami', 'Ram Navami and Hanuman Jayanti': 'ram-navami-hanuman-jayanti', 'Vasant Panchami': 'vasant-panchami', 'Satyanarayan Puja and Purnima': 'satyanarayan-puja', 'Karva Chauth': 'karva-chauth'}
+
+def fest_cell(f):
+    return f'<a href="/festival/{FEST_LINK[f]}">{E(f)}</a>' if f in FEST_LINK else E(f)
+
 def guide_page():
     howto = ''
     for h, items in guide.HOW_TO:
@@ -231,15 +240,15 @@ def guide_page():
                        ('Om Jai Jagdish Hare','om-jai-jagdish-hare'),('Karpur Gauram','karpur-gauram'),('Kshama Prarthana','kshama-prarthana'),('Sarve Bhavantu Sukhinah','sarve-bhavantu-sukhinah')]:
         howto = howto.replace(name, f'<a href="/aarti/{slug}">{name}</a>', 1)
     wk = ''.join(f'<tr><td>{d}</td><td>{E(respect(w))}</td><td>{", ".join(link(s) for s in sl)}</td></tr>' for d,w,sl in guide.WEEKDAYS)
-    fe = ''.join(f'<tr><td>{E(f)}</td><td>{E(respect(n))}<br>{", ".join(link(s) for s in sl)}</td></tr>' for f,n,sl in guide.FESTIVALS)
+    fe = ''.join(f'<tr><td>{fest_cell(f)}</td><td>{E(respect(n))}<br>{", ".join(link(s) for s in sl)}</td></tr>' for f,n,sl in guide.FESTIVALS)
     ch = ''.join(f'<tr><td>{E(w)}</td><td>{link(s)}</td></tr>' for w,s in guide.CHILDREN)
     pr = ''.join(f'<tr><td>{E(k)}</td><td>{E(v)}</td></tr>' for k,v in guide.PRONUNCIATION)
     body = f'''<div class="wrap"><section class="sec"><div class="sec-h"><span class="big" aria-hidden="true">01</span><h2>Aarti at home</h2><p>A simple, traditional way to do the evening aarti, and which aarti to sing on which day.</p></div>
 <div class="split"><div class="prose">{howto}</div><div>
 <h3 style="font-size:22px;letter-spacing:-.02em;margin:28px 0 6px">By weekday</h3><table class="tbl"><tr><th>Day</th><th>Devoted to</th><th>Sing</th></tr>{wk}</table></div></div>
-<div class="sec-h" style="margin-top:30px"><span class="big" aria-hidden="true">02</span><h2>Festival finder</h2></div><table class="tbl">{fe}</table>
-<div class="split"><div><div class="sec-h"><span class="big" aria-hidden="true">03</span><h2 style="font-size:34px">For children</h2></div><table class="tbl">{ch}</table></div>
-<div><div class="sec-h"><span class="big" aria-hidden="true">04</span><h2 style="font-size:34px">Reading the Roman text</h2></div><table class="tbl">{pr}</table></div></div></section></div>'''
+<div class="sec-h" style="margin-top:30px"><span class="big" aria-hidden="true">02</span><h2>Festival finder</h2><p>Which aartis to sing for each festival. For step-by-step home puja guides, see <a href="/festivals" style="border-bottom:1.5px solid var(--accent)">all festival guides</a>.</p></div><table class="tbl">{fe}</table>
+<div class="split"><div><div class="sec-h"><span class="big" aria-hidden="true">03</span><h2 style="font-size:34px">For children</h2><p>More prayers by age, and the stories behind the festivals, in the <a href="/kids" style="border-bottom:1.5px solid var(--accent)">kids' corner</a>.</p></div><table class="tbl">{ch}</table></div>
+<div><div class="sec-h"><span class="big" aria-hidden="true">04</span><h2 style="font-size:34px">Reading the English lyrics</h2></div><table class="tbl">{pr}</table></div></div></section></div>'''
     return page('How to Do Aarti at Home: Order, Weekday & Festival Guide | Sacred Aarti',
                 'A simple guide to performing aarti at home: what you need, the traditional order, how to wave the lamp, which aarti to sing on each weekday and festival, and daily prayers for children.',
                 body, '/guide', 'guide')
@@ -256,7 +265,7 @@ def book_page():
 <p class="small"><a href="/#collection">Or read every aarti free online →</a></p></div>
 <div class="prose"><img src="/img/book-cover.jpg" alt="Sacred Aarti Sangrah book cover" style="width:220px;border-radius:10px;box-shadow:0 14px 36px rgba(0,0,0,.18);margin-bottom:10px"><h3>What makes it different</h3><ul>
 <li>Standard, complete texts, with the refrain marked exactly where it is sung.</li>
-<li>Three layers for every stanza: Devanagari, a pronunciation-friendly Roman transliteration, and a plain-English meaning.</li>
+<li>Three layers for every stanza: Devanagari, the same words in English letters for easy singing, and a plain-English meaning.</li>
 <li>A short note on the origin of each aarti: who wrote it, and when and why it is sung.</li>
 <li>A home puja guide, a weekday and festival finder, and a section of daily prayers for children.</li>
 <li>Large, clear type laid out to be read while holding the aarti thali.</li></ul></div></section></div>'''

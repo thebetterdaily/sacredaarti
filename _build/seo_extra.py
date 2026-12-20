@@ -19,13 +19,13 @@ TITLES = {
 }
 
 DESCS = {
- 'aarti-shri-sai-guruvar-ki': 'Full lyrics of Aarti Shri Sai Guruvar Ki, the Thursday aarti of Sai Baba of Shirdi, in Hindi with easy Roman (English) transliteration and the meaning of every line.',
+ 'aarti-shri-sai-guruvar-ki': 'Full lyrics of Aarti Shri Sai Guruvar Ki, the Thursday aarti of Sai Baba of Shirdi, in Hindi with the English lyrics and the meaning of every line.',
  'shani-chalisa': 'Complete Shri Shani Chalisa (Jai Ganesh Girija Suvan) in Hindi with English transliteration and the meaning of every verse. Recited to Shani Dev on Saturdays and during Sade Sati.',
  'mangal-bhavan-amangal-hari': 'Mangal Bhavan Amangal Hari lyrics in Hindi and English with word-by-word meaning. The famous chaupai from the Bal Kand of Tulsidas\'s Ramcharitmanas, sung with Ram Siya Ram.',
  'kshama-prarthana': 'Kshama Prarthana lyrics in Sanskrit with English transliteration and meaning: the prayer for forgiveness said at the end of every puja, beginning Avahanam na janami.',
  'jai-lakshmi-ramana': 'Om Jai Lakshmi Ramana (also Jai Laxmi Ramna), the Satyanarayan aarti sung after the Satyanarayan Katha, in Hindi with English transliteration and the meaning of every verse.',
  'durga-chalisa': 'Complete Shri Durga Chalisa (Namo Namo Durge Sukh Karni) in Hindi with English transliteration and the meaning of every verse. Recited in Navratri, on Tuesdays and Fridays.',
- 'jai-saraswati-mata': 'Jai Saraswati Mata aarti lyrics in English (Roman) and Hindi, with the meaning of every line. Sung on Vasant Panchami, before exams and at the start of schooling.',
+ 'jai-saraswati-mata': 'Jai Saraswati Mata aarti lyrics in English and Hindi, with the meaning of every line. Sung on Vasant Panchami, before exams and at the start of schooling.',
  'ya-kundendu-saraswati-vandana': 'Ya Kundendu Tushara Hara Dhavala lyrics in English and Sanskrit, with word-by-word meaning. The Saraswati Vandana sung at school assemblies and before music and study.',
 }
 
@@ -52,7 +52,7 @@ MORE = {
  'aarti-shri-sai-guruvar-ki': _sec('About this aarti', [
   ('When is it sung?', 'On Thursdays (Guruvar), the day kept for the Guru, and on Guru Purnima. Many families sing it at the evening aarti after lighting a lamp before Sai Baba\'s picture, and it is sung in Sai mandirs across North India.'),
   ('Is it one of the Shirdi temple aartis?', 'No. The Shirdi temple sings four aartis a day, mostly in Marathi: Kakad, Madhyan, Dhoop and Shej. Aarti Shri Sai Guruvar Ki is a Hindi aarti sung mainly in homes and Sai mandirs outside Maharashtra.'),
-  ('Other spellings', 'You may also see it written as Aarti Sai Guruvar Ki, Sai Guruvar Ki Aarti or Sai Baba Thursday aarti. The Roman lines under each Hindi line are the English lyrics; tap Roman above to show only those.'),
+  ('Other spellings', 'You may also see it written as Aarti Sai Guruvar Ki, Sai Guruvar Ki Aarti or Sai Baba Thursday aarti. The English lyrics sit under each Hindi line; tap English lyrics above to show only those.'),
  ]),
  'shani-chalisa': _sec('About this chalisa', [
   ('When is it recited?', 'On Saturdays, the day of Shani Dev, and on Shani Jayanti and Shani Amavasya. Many people recite it every Saturday during Sade Sati or Shani dhaiya, often at a Shani or Hanuman mandir, after lighting a lamp of mustard oil.'),
@@ -68,21 +68,21 @@ MORE = {
  'kshama-prarthana': _sec('About this prayer', [
   ('When is it said?', 'At the close of any puja, havan or path, usually after the aarti. It is often the last prayer before the puja ends and prasad is shared.'),
   ('What does it ask?', 'Forgiveness for whatever was done imperfectly. The first verse says: I do not know how to invite you, how to worship you or how to bid you farewell. The second asks that worship lacking in mantra, ritual or devotion still be made complete.'),
-  ('Other spellings', 'Also written Kshama Prarthna, Kshama Yachna or by its first words, Avahanam na janami. The Roman lines under the Sanskrit are the English lyrics.'),
+  ('Other spellings', 'Also written Kshama Prarthna, Kshama Yachna or by its first words, Avahanam na janami. The English lyrics sit under each Sanskrit line.'),
  ]),
  'jai-lakshmi-ramana': _sec('About this aarti', [
   ('When is it sung?', 'When the Satyanarayan Katha ends, usually on Purnima, and at house-warmings, weddings, birthdays and other happy occasions. The whole family stands, the lamp is waved before Satyanarayan Bhagwan, and prasad is shared afterwards.'),
   ('Who is Lakshmi Ramana?', '<i>Lakshmi Ramana</i> means the beloved of Lakshmi Mata, a name for Bhagwan Vishnu. Satyanarayan, the Lord of Truth, is Bhagwan Vishnu in the form worshipped in the katha.'),
-  ('Other spellings', 'Also written Om Jai Laxmi Ramna, Jai Lakshmi Ramna or Satyanarayan ji ki aarti. The Roman lines under each Hindi line are the English lyrics.'),
+  ('Other spellings', 'Also written Om Jai Laxmi Ramna, Jai Lakshmi Ramna or Satyanarayan ji ki aarti. The English lyrics sit under each Hindi line.'),
  ]),
  'durga-chalisa': _sec('About this chalisa', [
   ('When is it recited?', 'Every day of both Navratris, on Tuesdays and Fridays, during Durga Puja, and whenever someone seeks strength or protection. Many people read it after lighting a lamp before Durga Mata\'s picture.'),
   ('Durga Chalisa and aarti', 'The chalisa is usually followed by an aarti of the Mother: <a href="/aarti/jai-ambe-gauri">Jai Ambe Gauri</a> in North India, or <a href="/aarti/ambe-tu-hai-jagdambe-kali">Ambe Tu Hai Jagdambe Kali</a>.'),
-  ('Other names', 'Also searched as Shri Durga Chalisa, Maa Durga Chalisa or Durga Mata Chalisa. This is the standard text beginning Namo namo Durge sukh karni. The Roman lines under each Hindi line are the English lyrics.'),
+  ('Other names', 'Also searched as Shri Durga Chalisa, Maa Durga Chalisa or Durga Mata Chalisa. This is the standard text beginning Namo namo Durge sukh karni. The English lyrics sit under each Hindi line.'),
  ]),
  'jai-saraswati-mata': _sec('About this aarti', [
   ('When is it sung?', 'On Vasant Panchami, before exams, at the start of a child\'s schooling and on Thursdays. Many schools sing it in the morning assembly along with the Saraswati Vandana <a href="/aarti/ya-kundendu-saraswati-vandana">Ya Kundendu</a>.'),
-  ('Saraswati aarti lyrics in English', 'The Roman lines under each Hindi line are the English lyrics, written so they can be sung correctly. Tap Roman above to show only those, or Meaning to read the translation.'),
+  ('Saraswati aarti lyrics in English', 'The English lyrics sit under each Hindi line, written so they can be sung correctly. Tap English lyrics above to show only those, or Meaning to read the translation.'),
   ('Other names', 'Also called Saraswati Mata ki Aarti, Om Jai Saraswati Mata or Saraswati aarti. It begins Jai Saraswati Mata, maiya jai Saraswati Mata.'),
  ]),
  'ya-kundendu-saraswati-vandana': _sec('Meaning, word by word', [
